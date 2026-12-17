@@ -1,4 +1,4 @@
-
+*/
 * {
   box-sizing: border-box;
   margin: 0;
@@ -27,19 +27,11 @@ body {
   background: #ffffff;
 }
 
+
 .container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 20px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 28px;
-  background: #ffffff;
-  color: #335c3b;
-  border-radius: 6px;
-  font-weight: bold;
 }
 
 .section-title {
@@ -47,6 +39,15 @@ body {
   margin: 40px 0 30px;
   color: #335c3b;
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
 
 .header {
   background: #ffffff;
@@ -84,9 +85,11 @@ body {
 
 .search-form {
   display: flex;
+  width: 100%;
 }
 
 .search-form input {
+  flex: 1 1 auto;
   border: 1px solid #cfe3d3;
   border-radius: 4px 0 0 4px;
   padding: 8px 10px;
@@ -101,6 +104,7 @@ body {
   border-radius: 0 4px 4px 0;
   cursor: pointer;
 }
+
 
 .burger {
   display: none;
@@ -134,51 +138,41 @@ body {
   top: 8px;
 }
 
-.hero {
-  background:
-    linear-gradient(rgba(27, 46, 32, 0.65), rgba(27, 46, 32, 0.65)),
-    url("../images/hero-plants.jpg") center/cover no-repeat;
-  color: #ffffff;
-  text-align: center;
-  padding: 90px 0;
-}
 
-.hero h1 {
-  font-size: 2.5rem;
-  margin-bottom: 15px;
-}
-
-.hero p {
-  max-width: 600px;
-  margin: 0 auto 25px;
-  font-size: 1.1rem;
-}
-
-.articles-list {
+.content-wrap {
   display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin-bottom: 50px;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 40px auto 50px;
 }
 
-.article-card {
-  flex: 1 1 300px;
+
+.posts-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.post-card {
+  display: flex;
+  gap: 20px;
   background: #eef6ef;
   border-radius: 10px;
-  padding: 25px;
-  text-align: center;
+  padding: 20px;
 }
 
-.article-image {
-  width: 100%;
-  height: 180px;
+.post-image {
+  width: 160px;
+  height: 160px;
   object-fit: cover;
   border-radius: 8px;
-  margin-bottom: 15px;
+  flex-shrink: 0;
 }
 
-.article-title {
-  margin-bottom: 10px;
+.post-title {
+  margin-bottom: 8px;
   color: #335c3b;
 }
 
@@ -188,6 +182,49 @@ body {
   font-weight: bold;
   color: #4f7a5c;
 }
+
+
+.sidebar {
+  flex: 0 0 280px;
+}
+
+.widget {
+  background: #eef6ef;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.widget-title {
+  margin-bottom: 15px;
+  font-size: 1.05rem;
+  color: #335c3b;
+}
+
+.widget-posts-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.widget-posts-list li:last-child {
+  margin-bottom: 0;
+}
+
+.widget-post-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.widget-post-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 
 .subscribe {
   background: #eef6ef;
@@ -229,12 +266,14 @@ body {
   background: #4f7a5c;
 }
 
+
 .subscribe-message {
   display: none;
   margin-top: 15px;
   color: #335c3b;
   font-weight: bold;
 }
+
 
 .footer {
   background: #1f3a26;
@@ -262,13 +301,21 @@ body {
   text-decoration: underline;
 }
 
+
 @media (max-width: 768px) {
+
   .burger {
     display: block;
   }
 
-  .search-form {
-    display: none;
+
+  .content-wrap {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex: 1 1 auto;
+    width: 100%;
   }
 
   .menu {
@@ -281,6 +328,7 @@ body {
     overflow: hidden;
     transition: max-height 0.3s ease-in-out;
   }
+
 
   .menu.active {
     max-height: 300px;
@@ -299,19 +347,16 @@ body {
     display: block;
     padding: 12px 0;
   }
-
-  .hero h1 {
-    font-size: 2rem;
-  }
 }
 
 @media (max-width: 480px) {
-  .hero {
-    padding: 50px 0;
+  .post-card {
+    flex-direction: column;
   }
 
-  .hero h1 {
-    font-size: 1.6rem;
+  .post-image {
+    width: 100%;
+    height: 180px;
   }
 
   .subscribe form {
