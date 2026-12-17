@@ -13,13 +13,17 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="header">
+  <h1 class="visually-hidden">Зелёный дневник — блог о комнатных растениях</h1>
+
+
+  <header class="header" id="home">
     <div class="container header-inner">
       <a href="#home" class="logo">🌿 Зелёный дневник</a>
 
@@ -32,10 +36,6 @@
         </ul>
       </nav>
 
-      <form class="search-form" action="#" method="get">
-        <input type="text" name="q" placeholder="Поиск по сайту...">
-        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-      </form>
 
       <div class="burger">
         <span></span>
@@ -43,40 +43,66 @@
     </div>
   </header>
 
-  <section class="hero" id="home">
-    <div class="container">
-      <h1>Зелёный дневник</h1>
-      <p>Простые и понятные советы по уходу за комнатными растениями — для тех, кто только начинает своё цветоводство.</p>
-      <a href="#articles" class="btn">Читать статьи</a>
-    </div>
-  </section>
 
-  <main class="container" id="articles">
-    <h2 class="section-title">Последние статьи</h2>
+  <main class="container content-wrap" id="articles">
 
-    <div class="articles-list">
-      <article class="article-card">
-        <img src="images/monstera.jpg" alt="Монстера" class="article-image">
-        <h3 class="article-title">Монстера: уход и пересадка</h3>
-        <p>Рассказываем, как часто поливать монстеру, какой грунт выбрать и когда делать пересадку, чтобы растение чувствовало себя как в тропическом лесу.</p>
-        <a href="#" class="more-link">Подробнее →</a>
+
+    <section class="posts-list">
+      <article class="post-card">
+        <img src="images/monstera.jpg" alt="Монстера" class="post-image">
+        <div class="post-content">
+          <h3 class="post-title">Монстера: уход и пересадка</h3>
+          <p>Рассказываем, как часто поливать монстеру, какой грунт выбрать и когда делать пересадку, чтобы растение чувствовало себя как в тропическом лесу.</p>
+          <a href="#" class="more-link">Подробнее →</a>
+        </div>
       </article>
 
-      <article class="article-card">
-        <img src="images/succulent.jpg" alt="Суккулент алоэ" class="article-image">
-        <h3 class="article-title">Как правильно поливать суккуленты</h3>
-        <p>Суккуленты не любят лишнюю влагу. Разбираемся, как определить, что растению действительно нужна вода, и чем опасен перелив.</p>
-        <a href="#" class="more-link">Подробнее →</a>
+      <article class="post-card">
+        <img src="images/succulent.jpg" alt="Суккулент алоэ" class="post-image">
+        <div class="post-content">
+          <h3 class="post-title">Как правильно поливать суккуленты</h3>
+          <p>Суккуленты не любят лишнюю влагу. Разбираемся, как определить, что растению действительно нужна вода, и чем опасен перелив.</p>
+          <a href="#" class="more-link">Подробнее →</a>
+        </div>
       </article>
 
-      <article class="article-card">
-        <img src="images/pothos.jpg" alt="Потос — растение для новичков" class="article-image">
-        <h3 class="article-title">Топ-5 растений для новичков</h3>
-        <p>Собрали пятёрку неприхотливых растений, которые простят новичку пару ошибок и всё равно будут радовать зелёной листвой.</p>
-        <a href="#" class="more-link">Подробнее →</a>
+      <article class="post-card">
+        <img src="images/pothos.jpg" alt="Потос — растение для новичков" class="post-image">
+        <div class="post-content">
+          <h3 class="post-title">Топ-5 растений для новичков</h3>
+          <p>Собрали пятёрку неприхотливых растений, которые простят новичку пару ошибок и всё равно будут радовать зелёной листвой.</p>
+          <a href="#" class="more-link">Подробнее →</a>
+        </div>
       </article>
-    </div>
+    </section>
+
+
+    <aside class="sidebar">
+      <div class="widget widget-recent">
+        <h3 class="widget-title">Последние записи</h3>
+        <ul class="widget-posts-list">
+          <li>
+            <img src="images/succulent.jpg" alt="Суккулент алоэ" class="widget-post-image">
+            <span class="widget-post-title">Полив суккулентов</span>
+          </li>
+          <li>
+            <img src="images/pothos.jpg" alt="Потос" class="widget-post-image">
+            <span class="widget-post-title">Топ-5 растений для новичков</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="widget widget-search">
+        <h3 class="widget-title">Поиск по сайту</h3>
+        <form class="search-form" action="#" method="get">
+          <input type="text" name="q" placeholder="Что вы ищете?">
+          <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+      </div>
+    </aside>
+
   </main>
+
 
   <section class="subscribe" id="subscribe">
     <div class="container">
@@ -88,9 +114,11 @@
         <button type="submit">Подписаться</button>
       </form>
 
-      <p class="subscribe-message">Спасибо! Вы подписаны на рассылку 🌿</p>
+
+     <p class="subscribe-message">Спасибо! Вы подписаны на рассылку 🌿</p>
     </div>
   </section>
+
 
   <footer class="footer" id="about">
     <div class="container footer-inner">
@@ -105,6 +133,7 @@
       <a href="mailto:hello@greendiary.by" class="footer-mail">Написать нам</a>
     </div>
   </footer>
+
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="js/script.js"></script>
